@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Hydroponics Farm Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>Dashboard for hydroponics farm management system</h1>
+            <p>The purpose of this slide is to highlight dashboard facilitating decision-making and driving performance improvement in farm operations. It includes elements such as monthly orders, customers churn, available segments, saving plan, available space, etc.</p>
+        </header>
+
+        <main class="main-grid">
+            <section class="main-content">
+                <div class="kpi-cards">
+                    <div class="card kpi-card">
+                        <div class="card-header">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Monthly orders</span>
+                        </div>
+                        <div class="card-body">
+                            <p id="monthly-orders">131</p>
+                        </div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Customers churn</span>
+                        </div>
+                        <div class="card-body">
+                            <p id="customers-churn">54</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fertilizer-chart-container card">
+                     <div class="chart-bar-item">
+                        <div class="bar-wrapper">
+                            <div class="bar" id="fertilizer-a"></div>
+                        </div>
+                        <span>Fertilizer A</span>
+                     </div>
+                     <div class="chart-bar-item">
+                        <div class="bar-wrapper">
+                            <div class="bar" id="fertilizer-b"></div>
+                        </div>
+                        <span>Fertilizer B</span>
+                     </div>
+                     <div class="chart-bar-item">
+                        <div class="bar-wrapper">
+                            <div class="bar" id="fertilizer-c"></div>
+                        </div>
+                        <span>Fertilizer C</span>
+                     </div>
+                     <div class="chart-bar-item">
+                        <div class="bar-wrapper">
+                            <div class="bar" id="fertilizer-d"></div>
+                        </div>
+                        <span>Fertilizer D</span>
+                     </div>
+                </div>
+
+                <div class="status-grid">
+                    <div class="card status-card">
+                        <div class="status-header">
+                            <span>A</span>
+                            <div class="icons">
+                                <i class="fas fa-exclamation-circle warning"></i>
+                                <i class="fas fa-times-circle critical"></i>
+                            </div>
+                        </div>
+                        <p>Available space</p>
+                        <p class="space-value">28/252</p>
+                    </div>
+                    <div class="card status-card">
+                        <div class="status-header">
+                            <span>B</span>
+                            <div class="icons">
+                                <i class="fas fa-exclamation-circle warning"></i>
+                                <i class="fas fa-times-circle critical"></i>
+                            </div>
+                        </div>
+                        <p>Available space</p>
+                        <p class="space-value">28/252</p>
+                    </div>
+                    <div class="card status-card">
+                        <div class="status-header">
+                            <span>C</span>
+                             <div class="icons">
+                                <i class="fas fa-times-circle critical"></i>
+                                <i class="fas fa-check-circle ok"></i>
+                            </div>
+                        </div>
+                        <p>Available space</p>
+                        <p class="space-value">50/252</p>
+                    </div>
+                    <div class="card status-card">
+                         <div class="status-header">
+                            <span>D</span>
+                             <div class="icons">
+                                <i class="fas fa-leaf ok"></i>
+                            </div>
+                        </div>
+                        <p>Plants are doing well</p>
+                        <p class="space-value">28/252</p>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-th-large"></i>
+                        <span>Available segments</span>
+                    </div>
+                    <p class="segment-value" id="available-segments">72</p>
+                    <div class="donut-chart-container">
+                        <div class="donut-chart" id="availability-chart" style="--percentage: 48;">
+                            <span id="availability-percentage">48%</span>
+                            <span>Available</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card summary-card">
+                    <div class="summary-item">
+                        <span><i class="fas fa-circle planted-dot"></i>Planted plants</span>
+                        <span id="planted-plants">1240</span>
+                    </div>
+                    <div class="summary-item">
+                        <span><i class="fas fa-circle available-dot"></i>Available plants</span>
+                        <span id="available-plants">1145</span>
+                    </div>
+                     <div class="summary-item">
+                        <span>40 alerts</span>
+                        <span>40 alerts</span>
+                    </div>
+                    <div class="alert-details">
+                         <span class="critical"><i class="fas fa-times-circle"></i> Critical <strong id="critical-alerts">6</strong></span>
+                         <span class="warning"><i class="fas fa-exclamation-circle"></i> Warnings <strong id="warning-alerts">15</strong></span>
+                         <span class="info"><i class="fas fa-info-circle"></i> Information <strong id="info-alerts">22</strong></span>
+                    </div>
+
+                    <p>Available space</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="space-progress-bar" style="width: 22%;"></div>
+                        <span class="progress-label" id="space-label">668/3024</span>
+                    </div>
+                </div>
+            </aside>
+        </main>
+        
+        <footer>
+            <p>This graphic/chart is linked to excel, and changes automatically based on data. Just left click on it and select 'edit data'.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

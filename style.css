@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #4CAF50;
+    --secondary-color: #388E3C;
+    --background-color: #F5F7FA;
+    --card-background-color: #FFFFFF;
+    --text-color: #333;
+    --subtle-text-color: #757575;
+    --border-color: #E0E0E0;
+    --critical-color: #D32F2F;
+    --warning-color: #FBC02D;
+    --info-color: #1976D2;
+    --ok-color: #4CAF50;
+    --progress-background: #E0E0E0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 2rem;
+}
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 0.9rem;
+    color: var(--subtle-text-color);
+    max-width: 800px;
+}
+
+.card {
+    background-color: var(--card-background-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr;
+    gap: 2rem;
+}
+
+/* Main Content */
+.kpi-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.kpi-card .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--subtle-text-color);
+    font-weight: 600;
+}
+
+.kpi-card .card-header i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.kpi-card .card-body p {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0.5rem 0 0;
+    color: var(--secondary-color);
+}
+
+/* === Fertilizer Bar Chart Styles (Updated) === */
+.fertilizer-chart-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 250px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-bar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 20%;
+    height: 100%;
+}
+
+.chart-bar-item span {
+    margin-top: 0.75rem;
+    font-weight: 600;
+    color: var(--subtle-text-color);
+}
+
+.bar-wrapper {
+    width: 60px;
+    height: 100%;
+    background-color: #E8F5E9;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar {
+    width: 100%;
+    background-color: var(--primary-color);
+    border-radius: 8px 8px 0 0;
+    transition: height 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s ease;
+    position: relative;
+    transform: translateY(100%);
+    animation: growUp 0.8s ease-out forwards;
+}
+
+@keyframes growUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+.bar::after {
+    content: attr(data-value) '%';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-weight: 600;
+    opacity: 0;
+    animation: fadeIn 0.5s ease 0.8s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.bar:hover {
+    background-color: var(--secondary-color);
+    cursor: pointer;
+}
+/* === End of Fertilizer Bar Chart Styles === */
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.status-card .status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.status-card .status-header span {
+    font-weight: 700;
+    font-size: 1.2rem;
+    background-color: #eee;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+.status-card .icons i {
+    font-size: 1.5rem;
+    margin-left: 0.5rem;
+}
+.status-card p {
+    margin: 0;
+    color: var(--subtle-text-color);
+    font-weight: 600;
+}
+.status-card .space-value {
+    margin-top: 0.5rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+/* Sidebar */
+.sidebar .card {
+    margin-bottom: 2rem;
+}
+
+.sidebar .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+}
+.sidebar .segment-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 1rem 0;
+    color: var(--secondary-color);
+}
+.donut-chart-container {
+    display: grid;
+    place-items: center;
+    margin-top: 1rem;
+}
+.donut-chart {
+    --percentage: 0;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary-color) calc(var(--percentage) * 1%), var(--progress-background) 0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.donut-chart::before {
+    content: '';
+    position: absolute;
+    background: var(--card-background-color);
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+}
+.donut-chart span {
+    z-index: 1;
+    font-weight: 600;
+    color: var(--subtle-text-color);
+}
+.donut-chart span:first-child {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.summary-item span:first-child{
+    color: var(--subtle-text-color);
+}
+.summary-item span i {
+    font-size: 0.7rem;
+    margin-right: 0.5rem;
+}
+.planted-dot { color: var(--secondary-color); }
+.available-dot { color: var(--progress-background); }
+
+.alert-details {
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem 0;
+    font-size: 0.8rem;
+    gap: 0.5rem;
+}
+.alert-details span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 600;
+}
+
+.progress-bar-container {
+    width: 100%;
+    background-color: var(--progress-background);
+    border-radius: 20px;
+    margin-top: 0.5rem;
+    position: relative;
+    height: 25px;
+}
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 20px;
+    transition: width 0.5s ease-in-out;
+}
+.progress-label {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* Icon Colors */
+.critical { color: var(--critical-color); }
+.warning { color: var(--warning-color); }
+.ok { color: var(--ok-color); }
+.info { color: var(--info-color); }
+
+
+footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--subtle-text-color);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+    .status-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+    .kpi-cards, .status-grid {
+        grid-template-columns: 1fr;
+    }
+    .fertilizer-chart-container {
+        flex-direction: column;
+        height: auto;
+        gap: 1rem;
+    }
+    .chart-bar-item {
+        width: 100%;
+    }
+    .bar-wrapper {
+        width: 100%;
+        height: 40px;
+        align-items: center;
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    .bar {
+        height: 100% !important; /* Override inline style for height */
+        width: 0; /* Animate width instead of height on mobile */
+        border-radius: 8px;
+        animation: growRight 0.8s ease-out forwards;
+    }
+
+    @keyframes growRight {
+        to {
+            width: var(--bar-width, 0%);
+        }
+    }
+
+     .bar::after {
+        left: auto;
+        right: 10px;
+        transform: none;
+    }
+}
